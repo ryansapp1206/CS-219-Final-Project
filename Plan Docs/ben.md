@@ -57,7 +57,7 @@ These pages work without the server: open `public/index.html`, `public/register.
 
     **Done when:** clicking "Forgot password?" opens the reset page.
 
-- [ ] **L3: Make `style.css` match the prototype**
+- [x] **L3: Make `style.css` match the prototype**
 
     1. Font: Step 13 uses Arial. Switch to Inter (load it from Google Fonts in each page's `<head>`, or use Inter with `sans-serif` as the fallback).
     2. Compare the prototype's blues, greys, card corners and spacing with the colour variables at the top of `style.css` and adjust them.
