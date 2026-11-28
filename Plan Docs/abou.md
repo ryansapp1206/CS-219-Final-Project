@@ -221,7 +221,7 @@ Ryan's `booking-info` change is in (November 27), so build against the real rout
 
 - [ ] **R5: README live URL**
 
-    Ryan deploys to Render today and sends you the address.
+    The live URL is https://cs-219-final-project.onrender.com (Ryan deployed it November 28). Until your B3 and B5 are pushed, the booking page there still shows the old six fixed times; every push to `main` redeploys it.
 
     **Done when:** the URL is in the README and opens the app.
 

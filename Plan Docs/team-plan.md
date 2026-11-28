@@ -32,6 +32,7 @@ The due date moved up to December 2, so the whole plan runs on the day-by-day Sc
 - **`book` checks the host's hours** (Ryan, November 27): it refuses a day the host has off and any time that isn't one of that day's 30-minute slots (400 with `{ error }`), as well as a double booking (409, as before).
 - **Settings save for real** (Ryan, November 27): `PUT /api/settings` checks the name, email and time zone, refuses an email another account uses, and saves all four fields on the user's document, so `/api/me` and sign-in use the new name and email. `GET` returns the saved values, or Eastern Time and an empty meeting link for an account that hasn't saved.
 - **Seed script and test account** (Ryan, November 28): `npm run seed` creates or resets the test account, **alex@example.com / simple123**, with the default hours and six sample appointments dated from the day it runs (five upcoming, one cancelled). It touches no other account, so it's safe to run again; rerun it before the demo so the dates are current.
+- **Live URL** (Ryan, November 28, two days early): the app runs on Render's free plan at https://cs-219-final-project.onrender.com, with start command `node server.js` and `MONGODB_URI` set in Render. It uses the same Atlas database, so the test account works there too. Every push to `main` redeploys it.
 - `reset.html` and `reset.js` exist, and "Forgot password?" on Sign in opens it (Ben: A3, A1, November 28).
 - The README has its title, team, description, technologies and resources (Abou: R1, R3, R7, November 27).
 
@@ -40,7 +41,7 @@ The due date moved up to December 2, so the whole plan runs on the day-by-day Sc
 - `booking.js` still reads `takenTimes`, so the booking page shows its six fixed times with nothing blocked until Abou's B3–B5.
 - Dashboard and Appointments are still sections of one `dashboard.html`, and its sidebar still switches sections instead of linking to `availability.html` and `settings.html` (Ben's L1, due November 27). `appointments.html` doesn't exist.
 - README items 2, 4, 5 and 6 (screenshots, install and run, live URL, test account).
-- No live URL yet.
+- The full 6-step demo hasn't run on the live URL yet: the booking page there still shows the six fixed times until Abou's B3 and B5 are pushed. Ryan reruns the demo once they are.
 
 ## Who does what
 
@@ -56,7 +57,7 @@ In plain terms: Ryan makes the app save and load data; Ben makes Sign in, Dashbo
 2. ~~`app.js`, then placeholder availability and settings routes~~ (both done November 25).
 3. ~~Real availability and settings saving~~ (both done November 27, a day early).
 4. ~~Booking with saved hours: `booking-info`, then `book` refusing times outside hours~~ (both done November 27, two days early).
-5. ~~Seed script and test account~~ (done November 28), then the live URL on Render (Monday, November 30).
+5. ~~Seed script and test account, then the live URL on Render~~ (both done November 28, two days early); rerun the demo on the live URL once Abou's B3 and B5 are pushed.
 6. Fix what the demo run turns up (Tuesday, December 1).
 
 **Done when:** every route in the API contract works with real data.
@@ -155,7 +156,7 @@ Everything is due **Wednesday, December 2**, so there's one week, and Thanksgivi
 | Fri, Nov 27 | Nothing due (Friday's work was done early); real availability and settings saving (done) | L1 (split pages), L4 (sidebar) | V5 (load `app.js`), V4, B2 | Every page file exists, loads with no console errors, and the sidebar links work |
 | Sat, Nov 28 | Nothing due (real saving was done Friday); can start Sunday's booking work | D1, D2, D3 | V2, V3, T2, T3 (connect to the routes) | Hours and settings survive a reload |
 | Sun, Nov 29 | Nothing due (booking was done Friday); can start Monday's seed script | E1–E4 | B3–B6 (booking page) | A guest can book a time inside the saved hours |
-| Mon, Nov 30 | Deploy to Render (seed script done Saturday) | D4–D6; start slides P1, P2 | B7, B8; README R4 with Ryan, R5, R6 | Whole demo runs on the live URL |
+| Mon, Nov 30 | Render deploy done Saturday; rerun the demo on the live URL once B3 and B5 are pushed | D4–D6; start slides P1, P2 | B7, B8; README R4 with Ryan, R5, R6 | Whole demo runs on the live URL |
 | Tue, Dec 1 | Fix bugs from the demo run | Fix bugs; P3, P4; screenshots of your pages | Fix bugs; Q2 fresh-clone test; R2 screenshots | Fresh clone works from the README; first rehearsal |
 | Wed, Dec 2 (due) | Final check, ZIP (U2) | Slides PDF (U3) | README final check (U4) | Submitted on Blackboard; second rehearsal |
 
@@ -286,7 +287,8 @@ Work top to bottom, one commit per item. The teacher said we may use all of the 
 **5. Monday, November 30: test account and live URL**
 
 - [x] Seed script that creates the README's test account and a few sample appointments; give the email and password to Abou. **Done when:** a fresh database gets the account by running one command, and you can sign in with it
-- [ ] Deploy to Render (see Hosting the live URL), run the 6-step demo there, and give the URL to Abou. **Done when:** the whole demo works on the live URL
+- [x] Deploy to Render (see Hosting the live URL) and give the URL to Abou: live at https://cs-219-final-project.onrender.com (November 28)
+- [ ] Run the 6-step demo on the live URL once Abou's B3 and B5 are pushed. **Done when:** the whole demo works on the live URL
 
 **6. Tuesday, December 1 – Wednesday, December 2**
 
@@ -335,7 +337,7 @@ Finder and File Explorer hide files whose names start with a dot; VS Code's file
 
 ## Hosting the live URL
 
-The README's item 5 and the Blackboard text box ask for a live URL if we deploy. Ryan owns this; do it on Monday, November 30, so the demo can be tested on it before the due date.
+The README's item 5 and the Blackboard text box ask for a live URL if we deploy. Ryan owns this. **It's live at https://cs-219-final-project.onrender.com** (deployed November 28). The steps below are how it was set up.
 
 **GitHub Pages won't work.** It only serves static files, so it can show our HTML but can't run `server.js` or reach MongoDB. Sign-in, appointments and booking would all fail.
 

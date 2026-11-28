@@ -2,9 +2,9 @@
 
 Updated November 25, 2026
 
-## Status, November 27
+## Status, November 28
 
-Everything is due **Wednesday, December 2**. Step 13's complete app is in the repo, and every task below starts from it. Done so far: Ryan's database setup, the `.env`, the start script, real availability and settings saving, both booking routes (`booking-info` and `book`) using saved hours, and the seed script with the test account (Ryan's Backend checklist in the [Team Plan](team-plan.md)), `app.js` (L2), and Abou's Availability and Settings pages (V1–V5, T1–T3) and README start (R1, R3, R7). A2 and A4 needed no work because Step 13 already matches the prototype there. Ben's reset page (A1, A3) is done; his other tasks are not started yet.
+Everything is due **Wednesday, December 2**. Step 13's complete app is in the repo, and every task below starts from it. Done so far: Ryan's database setup, the `.env`, the start script, real availability and settings saving, both booking routes (`booking-info` and `book`) using saved hours, the seed script with the test account, and the live URL on Render, https://cs-219-final-project.onrender.com (Ryan's Backend checklist in the [Team Plan](team-plan.md)), `app.js` (L2), and Abou's Availability and Settings pages (V1–V5, T1–T3) and README start (R1, R3, R7). A2 and A4 needed no work because Step 13 already matches the prototype there. Ben's reset page (A1, A3) is done; his other tasks are not started yet.
 
 The day each task is planned for is in the Schedule in the [Team Plan](team-plan.md) and in each checklist; the checklists ([Ben](ben.md), [Abou](abou.md)) also have step-by-step instructions and a "Done when" for every task. If we fall behind, cut E5, L5, D4, D5 and B9 first. If you swap tasks, tell Ryan so he can update the Owner column. Mark a task done by adding "(done)" after its owner.
 
@@ -125,7 +125,7 @@ Step 13's booking page already works end to end: three-column card, calendar, ti
 | R2 | Screenshots of every required screen | Item 2: in a `screenshots` folder, shown in the README, once the UI is final | M | Most screens | Abou |
 | R3 | Technologies used | Item 3: HTML, CSS, JavaScript, Node.js, MongoDB (Atlas), Git and GitHub | S | | Abou (done) |
 | R4 | Install and run steps | Item 4: clone, `npm install`, create `.env`, `npm start`; write it with Ryan | S | | Abou |
-| R5 | Live URL | Item 5: the Render URL | S | Ryan: deploy | Abou |
+| R5 | Live URL | Item 5: the Render URL, https://cs-219-final-project.onrender.com | S | Ryan: deploy (done) | Abou |
 | R6 | Test account | Item 6: an email and password the instructor can sign in with | S | Ryan: seed script | Abou |
 | R7 | Outside resources with links | Item 7: the teacher's snippets repo first, then docs pages, tutorials, AI tools; collect them from all three of us | S | | Abou (done) |
 
