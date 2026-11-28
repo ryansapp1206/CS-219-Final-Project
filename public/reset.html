@@ -27,8 +27,10 @@
       <!-- NEW in Step 3: a box for error messages (hidden until needed) -->
       <p class="error-message hidden" id="error-message"></p>
 
+      <p id="success-message" class="hidden"></p>
+
       <!-- "novalidate" turns off the browser's own pop-ups so OUR JavaScript can check the form -->
-      <form class="auth-form" id="login-form" novalidate>
+      <form class="auth-form" id="reset-form" novalidate>
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" placeholder="alex@example.com" required>
 
