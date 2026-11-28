@@ -1,6 +1,6 @@
 # SimpleSchedule – Team Plan (CS 219 Final Project)
 
-Updated November 27, 2026
+Updated November 28, 2026
 
 ## Overview
 
@@ -17,7 +17,7 @@ We're building SimpleSchedule: a web app where a host signs up, sets weekly hour
 
 The full requirements are in the Final Project assignment on Blackboard. The other planning docs are [Start here](start-here.md), the [Ben Checklist](ben.md), the [Abou Checklist](abou.md), the [Task List](task-list.md) and [Snippet steps](snippet-steps.md).
 
-## Status (November 27, evening)
+## Status (November 28)
 
 The due date moved up to December 2, so the whole plan runs on the day-by-day Schedule below.
 
@@ -31,14 +31,16 @@ The due date moved up to December 2, so the whole plan runs on the day-by-day Sc
 - **`booking-info` uses saved hours** (Ryan, November 27): it returns `name`, `timezone`, `meetingLink`, `openDays` and `freeTimes` (the day's 30-minute slots, booked ones removed; empty with no date or on a day off) instead of `takenTimes`. Abou can start B3–B5 and B7 against it.
 - **`book` checks the host's hours** (Ryan, November 27): it refuses a day the host has off and any time that isn't one of that day's 30-minute slots (400 with `{ error }`), as well as a double booking (409, as before).
 - **Settings save for real** (Ryan, November 27): `PUT /api/settings` checks the name, email and time zone, refuses an email another account uses, and saves all four fields on the user's document, so `/api/me` and sign-in use the new name and email. `GET` returns the saved values, or Eastern Time and an empty meeting link for an account that hasn't saved.
+- **Seed script and test account** (Ryan, November 28): `npm run seed` creates or resets the test account, **alex@example.com / simple123**, with the default hours and six sample appointments dated from the day it runs (five upcoming, one cancelled). It touches no other account, so it's safe to run again; rerun it before the demo so the dates are current.
+- `reset.html` and `reset.js` exist, and "Forgot password?" on Sign in opens it (Ben: A3, A1, November 28).
 - The README has its title, team, description, technologies and resources (Abou: R1, R3, R7, November 27).
 
 **Still open:**
 
 - `booking.js` still reads `takenTimes`, so the booking page shows its six fixed times with nothing blocked until Abou's B3–B5.
-- Dashboard and Appointments are still sections of one `dashboard.html`, and its sidebar still switches sections instead of linking to `availability.html` and `settings.html` (Ben's L1, due November 27). `appointments.html` and `reset.html` don't exist.
+- Dashboard and Appointments are still sections of one `dashboard.html`, and its sidebar still switches sections instead of linking to `availability.html` and `settings.html` (Ben's L1, due November 27). `appointments.html` doesn't exist.
 - README items 2, 4, 5 and 6 (screenshots, install and run, live URL, test account).
-- No seed script or test account, and no live URL.
+- No live URL yet.
 
 ## Who does what
 
@@ -54,7 +56,7 @@ In plain terms: Ryan makes the app save and load data; Ben makes Sign in, Dashbo
 2. ~~`app.js`, then placeholder availability and settings routes~~ (both done November 25).
 3. ~~Real availability and settings saving~~ (both done November 27, a day early).
 4. ~~Booking with saved hours: `booking-info`, then `book` refusing times outside hours~~ (both done November 27, two days early).
-5. Seed script and test account, then the live URL on Render (Monday, November 30).
+5. ~~Seed script and test account~~ (done November 28), then the live URL on Render (Monday, November 30).
 6. Fix what the demo run turns up (Tuesday, December 1).
 
 **Done when:** every route in the API contract works with real data.
@@ -153,7 +155,7 @@ Everything is due **Wednesday, December 2**, so there's one week, and Thanksgivi
 | Fri, Nov 27 | Nothing due (Friday's work was done early); real availability and settings saving (done) | L1 (split pages), L4 (sidebar) | V5 (load `app.js`), V4, B2 | Every page file exists, loads with no console errors, and the sidebar links work |
 | Sat, Nov 28 | Nothing due (real saving was done Friday); can start Sunday's booking work | D1, D2, D3 | V2, V3, T2, T3 (connect to the routes) | Hours and settings survive a reload |
 | Sun, Nov 29 | Nothing due (booking was done Friday); can start Monday's seed script | E1–E4 | B3–B6 (booking page) | A guest can book a time inside the saved hours |
-| Mon, Nov 30 | Seed script and test account; deploy to Render | D4–D6; start slides P1, P2 | B7, B8; README R4 with Ryan, R5, R6 | Whole demo runs on the live URL |
+| Mon, Nov 30 | Deploy to Render (seed script done Saturday) | D4–D6; start slides P1, P2 | B7, B8; README R4 with Ryan, R5, R6 | Whole demo runs on the live URL |
 | Tue, Dec 1 | Fix bugs from the demo run | Fix bugs; P3, P4; screenshots of your pages | Fix bugs; Q2 fresh-clone test; R2 screenshots | Fresh clone works from the README; first rehearsal |
 | Wed, Dec 2 (due) | Final check, ZIP (U2) | Slides PDF (U3) | README final check (U4) | Submitted on Blackboard; second rehearsal |
 
@@ -273,17 +275,17 @@ Work top to bottom, one commit per item. The teacher said we may use all of the 
 
 **3. Saturday, November 28: real saving**
 
-- [x] Real availability saving (done November 27), with the prototype's default hours for an account that hasn't saved any. **Done when:** a saved week comes back from `GET` after a server restart
-- [x] Real settings saving (done November 27); the name and email update the account itself; refuse an email another account already uses. **Done when:** after saving a new name, `/api/me` returns it, and saving another account's email returns an error
+- [x] Real availability saving, with the prototype's default hours for an account that hasn't saved any. **Done when:** a saved week comes back from `GET` after a server restart
+- [x] Real settings saving; the name and email update the account itself; refuse an email another account already uses. **Done when:** after saving a new name, `/api/me` returns it, and saving another account's email returns an error
 
 **4. Sunday, November 29: booking uses saved hours**
 
-- [x] `booking-info` (done November 27) returns `name`, `timezone`, `meetingLink`, `openDays` and `freeTimes` (30-minute slots inside that day's hours, booked ones removed; empty when no date is sent or the day is off). **Done when:** a host with Friday 9–3 and a 10:00 booking gets `09:00`–`14:30` without `10:00` for a Friday
-- [x] `book` (done November 27) refuses a time outside the host's hours, as well as a double booking. **Done when:** booking Saturday for a host with weekends off returns an error. Message Abou when both are pushed
+- [x] `booking-info` returns `name`, `timezone`, `meetingLink`, `openDays` and `freeTimes` (30-minute slots inside that day's hours, booked ones removed; empty when no date is sent or the day is off). **Done when:** a host with Friday 9–3 and a 10:00 booking gets `09:00`–`14:30` without `10:00` for a Friday
+- [x] `book` refuses a time outside the host's hours, as well as a double booking. **Done when:** booking Saturday for a host with weekends off returns an error. Message Abou when both are pushed
 
 **5. Monday, November 30: test account and live URL**
 
-- [ ] Seed script that creates the README's test account and a few sample appointments; give the email and password to Abou. **Done when:** a fresh database gets the account by running one command, and you can sign in with it
+- [x] Seed script that creates the README's test account and a few sample appointments; give the email and password to Abou. **Done when:** a fresh database gets the account by running one command, and you can sign in with it
 - [ ] Deploy to Render (see Hosting the live URL), run the 6-step demo there, and give the URL to Abou. **Done when:** the whole demo works on the live URL
 
 **6. Tuesday, December 1 – Wednesday, December 2**

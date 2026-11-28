@@ -43,7 +43,7 @@ Task numbers (like L1) match the [Task List](task-list.md).
 
 These pages work without the server: open `public/index.html`, `public/register.html` or `public/reset.html` by double-clicking it, and refresh the browser after each change. The forms won't submit until the server runs, which doesn't matter for layout. Thursday is Thanksgiving, so finish what you can.
 
-- [ ] **A3: Make the Reset password page**
+- [x] **A3: Make the Reset password page**
 
     1. Copy `public/index.html` and name the copy `public/reset.html`. Change `<title>` to `Reset password | SimpleSchedule`.
     2. In the card: the heading "Reset your password", one Email address field, and a "Send reset link" button. Remove the password field and the "Forgot password?" row. Change the bottom line to "Remembered it? Sign in" linking to `index.html`.
@@ -51,7 +51,7 @@ These pages work without the server: open `public/index.html`, `public/register.
 
     **Done when:** typing an email and clicking the button shows "Reset link sent.", and an empty or invalid email shows an error instead. Commit and push.
 
-- [ ] **A1: Point "Forgot password?" at the reset page**
+- [x] **A1: Point "Forgot password?" at the reset page**
 
     In `index.html`, change the "Forgot password?" link from `href="#"` to `href="reset.html"`. The rest of Sign in already matches the prototype.
 

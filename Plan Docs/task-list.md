@@ -4,7 +4,7 @@ Updated November 25, 2026
 
 ## Status, November 27
 
-Everything is due **Wednesday, December 2**. Step 13's complete app is in the repo, and every task below starts from it. Done so far: Ryan's database setup, the `.env`, the start script, real availability and settings saving, and both booking routes (`booking-info` and `book`) using saved hours (Ryan's Backend checklist in the [Team Plan](team-plan.md)), `app.js` (L2), and Abou's Availability and Settings pages (V1–V5, T1–T3) and README start (R1, R3, R7). A2 and A4 needed no work because Step 13 already matches the prototype there. Ben's tasks are not started yet.
+Everything is due **Wednesday, December 2**. Step 13's complete app is in the repo, and every task below starts from it. Done so far: Ryan's database setup, the `.env`, the start script, real availability and settings saving, both booking routes (`booking-info` and `book`) using saved hours, and the seed script with the test account (Ryan's Backend checklist in the [Team Plan](team-plan.md)), `app.js` (L2), and Abou's Availability and Settings pages (V1–V5, T1–T3) and README start (R1, R3, R7). A2 and A4 needed no work because Step 13 already matches the prototype there. Ben's reset page (A1, A3) is done; his other tasks are not started yet.
 
 The day each task is planned for is in the Schedule in the [Team Plan](team-plan.md) and in each checklist; the checklists ([Ben](ben.md), [Abou](abou.md)) also have step-by-step instructions and a "Done when" for every task. If we fall behind, cut E5, L5, D4, D5 and B9 first. If you swap tasks, tell Ryan so he can update the Owner column. Mark a task done by adding "(done)" after its owner.
 
@@ -42,9 +42,9 @@ Step 13 puts all four app screens (Dashboard, Appointments, Availability, Settin
 
 | # | Task | Starts from | Details | Size | Needs | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | Sign in page | Text and fields already match the prototype | Change "Forgot password?" from `#` to `reset.html` | S | | Ben |
+| A1 | Sign in page | Text and fields already match the prototype | Change "Forgot password?" from `#` to `reset.html` | S | | Ben (done) |
 | A2 | Create account page | Already matches the prototype | Nothing to do; it picks up L3's font | | | Ben (done) |
-| A3 | Reset password page | Doesn't exist | New `reset.html` and `reset.js`: email field, "Send reset link"; shows "Reset link sent." No email is sent, no route needed | S | | Ben |
+| A3 | Reset password page | Doesn't exist | New `reset.html` and `reset.js`: email field, "Send reset link"; shows "Reset link sent." No email is sent, no route needed | S | | Ben (done) |
 | A4 | Form error messages | Step 13 already shows them (invalid email, short password, wrong password, taken email) | Nothing to do | | | Ben (done) |
 
 ## Dashboard (`dashboard.html`)
