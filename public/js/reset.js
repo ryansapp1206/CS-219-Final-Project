@@ -1,17 +1,31 @@
-const form = document.querySelector("form");
-const emailInput = document.querySelector("#email");   // match the id in your HTML
-const message = document.querySelector("#message");     // match whatever login.js uses for errors
+const form = document.getElementById("reset-form");
+const emailInput = document.getElementById("email");
+const errorBox = document.getElementById("error-message");
+const successBox = document.getElementById("success-message");
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.classList.remove("hidden");
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const email = emailInput.value.trim();
 
-  if (!email.includes("@") || !email.includes(".")) {
-    message.textContent = "Please enter a valid email address.";
+  if (!isValidEmail(email)) {
+    showError("Please enter a valid email address.");
     return;
   }
 
-  form.style.display = "none";
-  message.textContent = "Reset link sent.";
+  // Valid email: hide the form and any old error, then show the confirmation.
+  // No email is actually sent and no server route is needed.
+  errorBox.classList.add("hidden");
+  form.classList.add("hidden");
+  successBox.textContent = "Reset link sent.";
+  successBox.classList.remove("hidden");
 });
