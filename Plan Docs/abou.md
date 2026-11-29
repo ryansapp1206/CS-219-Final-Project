@@ -106,7 +106,7 @@ Your two screens become their own files. Until Friday they have no `<script>` ta
 
     **Done when:** both work for every day.
 
-- [ ] **B2: Host panel on `booking.html`**
+- [X] **B2: Host panel on `booking.html`**
 
     The left panel already has the avatar, host name, description, "30 minutes" and "Online meeting". Change the heading "30 Minute Meeting" to "Project discussion", and replace the 🕒 and 🎥 emojis with line icons (use the same icon style Ben picks for the sidebar).
 
@@ -172,25 +172,25 @@ Ryan's `booking-info` change is in (November 27), so build against the real rout
 
 `booking.js` already calls this route twice: once with no date when the page opens (`loadHost()`), and again when a date is picked (`selectDate()`). Without a date, `freeTimes` is empty.
 
-- [ ] **B3: Calendar uses the host's open days**
+- [X] **B3: Calendar uses the host's open days**
 
     Step 13's `isAvailable()` blocks Saturday and Sunday for everyone. In `loadHost()`, save `info.openDays` in a variable and redraw the calendar. Change `isAvailable()` so a day is clickable only if it's today or later and its weekday name is in `openDays`. The month arrows, the SUN–SAT header and the filled-blue picked day already work.
 
     **Done when:** turning Monday off on Availability makes every Monday grey on the booking page.
 
-- [ ] **B4: Time zone line**
+- [X] **B4: Time zone line**
 
     Under the calendar, add "Time zone · " followed by `info.timezone` from `loadHost()`.
 
     **Done when:** it shows the host's saved time zone.
 
-- [ ] **B5: Times come from the server**
+- [X] **B5: Times come from the server**
 
     Delete `allTimes` and everything that uses `takenTimes`. In `selectDate()`, show one button per time in `info.freeTimes`, written as "9:00 AM" (`formatTime()` already does this). Picking a time highlights it and shows a blue "Next" button beside it. The details form opens only when "Next" is clicked; in Step 13 it opens as soon as a time is picked.
 
     **Done when:** the times match the host's saved hours in 30-minute steps, booked times are missing, and the form waits for "Next".
 
-- [ ] **B6: Details step**
+- [X] **B6: Details step**
 
     1. Clicking "Next" hides the date-and-time card and shows the details form (in Step 13 the form appears underneath the card).
     2. Add "← Change date or time" at the top of the form; it hides the form and shows the card again.
@@ -201,13 +201,13 @@ Ryan's `booking-info` change is in (November 27), so build against the real rout
 
 ## Monday, November 30: finish booking, README setup items
 
-- [ ] **B7: Confirmation shows the host and meeting link**
+- [X] **B7: Confirmation shows the host and meeting link**
 
     The "You're booked" panel already shows the date and time. Add the host's name and the meeting link (`info.meetingLink`, as a clickable link).
 
     **Done when:** after booking, the confirmation shows date, time, host name and meeting link.
 
-- [ ] **B8: "Just booked" error**
+- [X] **B8: "Just booked" error**
 
     A bad host link is already handled. When `/api/book` answers "Sorry, that time was just booked. Please pick another time.", show that message, go back to the times step, and load that date's free times again.
 
