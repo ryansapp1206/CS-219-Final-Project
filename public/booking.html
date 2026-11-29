@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a meeting | SimpleSchedule</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="booking-page">
+
+    <div class="brand">
+      <span class="logo">S</span>
+      <span>SimpleSchedule</span>
+    </div>
+
+    <!-- Shown if the link has a wrong or missing ?host=... -->
+    <p class="error-message hidden" id="page-error"></p>
+
+    <!-- ===== Part 1: pick a date and time ===== -->
+    <section class="booking-card" id="booking-card">
+      <div class="host-panel">
+        <div class="avatar" id="host-avatar">?</div>
+        <p class="muted" id="host-name">Loading...</p>
+        <!-- B2: new heading and line icons instead of emojis -->
+        <h2>Project discussion</h2>
+        <p class="muted">A short meeting to discuss your project, questions, and next steps.</p>
+        <ul class="meeting-facts">
+          <li style="display:flex; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            30 minutes
+          </li>
+          <li style="display:flex; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+            Online meeting
+          </li>
+        </ul>
+      </div>
+
+      <div class="calendar-panel">
+        <h2>Select a date</h2>
+        <div class="month-row">
+          <button id="prev-month" aria-label="Previous month">‹</button>
+          <strong id="month-label">Month Year</strong>
+          <button id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div class="weekday-row">
+          <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span>
+          <span>THU</span><span>FRI</span><span>SAT</span>
+        </div>
+        <div class="days-grid" id="days-grid"></div>
+        <!-- B4: time zone line -->
+        <p class="muted" id="timezone-line"></p>
+      </div>
+
+      <div class="times-panel">
+        <h2>Available times</h2>
+        <p class="chosen-date" id="chosen-date">Pick a date to see available times.</p>
+        <!-- B8: message when a time was just booked by someone else -->
+        <p class="error-message hidden" id="times-error"></p>
+        <div class="time-list" id="time-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== Part 2: guest details (shown after clicking Next) ===== -->
+    <form class="panel simple-form hidden" id="details-form" novalidate>
+      <!-- B6: go back to the date and time card -->
+      <button type="button" id="back-button" style="background:none; border:none; padding:0; color:inherit; cursor:pointer; text-align:left;">← Change date or time</button>
+
+      <h2>Enter your details</h2>
+      <p class="selected-summary" id="selected-summary" style="background:#f1f3f5; padding:10px 12px; border-radius:8px;"></p>
+
+      <label for="guest-name">Name</label>
+      <input type="text" id="guest-name" placeholder="Your full name">
+
+      <label for="guest-email">Email</label>
+      <input type="email" id="guest-email" placeholder="you@example.com">
+
+      <label for="guest-notes">Notes (optional)</label>
+      <textarea id="guest-notes" rows="4" placeholder="What would you like to discuss?"></textarea>
+
+      <p class="error-message hidden" id="details-error"></p>
+      <button type="submit" class="primary-btn wide">Confirm appointment</button>
+      <p class="demo-note">Your information is only used for this appointment.</p>
+    </form>
+
+    <!-- ===== Part 3: success message (hidden until booked) ===== -->
+    <section class="panel hidden" id="success-panel">
+      <p class="eyebrow">Appointment confirmed</p>
+      <h2 id="success-title">You're booked!</h2>
+      <p class="muted" id="success-details"></p>
+      <!-- B7: host and meeting link -->
+      <p class="muted" id="success-host"></p>
+      <p class="muted">Meeting link: <a id="success-link" href="#" target="_blank" rel="noopener"></a></p>
+    </section>
+
+  </main>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>
