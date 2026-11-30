@@ -364,9 +364,10 @@ a:hover {
 }
 
 .stat-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
 }
 
 .stat-icon {
@@ -379,6 +380,12 @@ a:hover {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.stat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .stat-label {
