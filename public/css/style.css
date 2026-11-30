@@ -370,6 +370,12 @@ a:hover {
   padding: 20px;
 }
 
+.stat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .stat-icon {
   width: 44px;
   height: 44px;
