@@ -95,12 +95,25 @@ async function loadAppointments() {
 
 // ---------- 4. Fill the booking link ----------
 // (app.js fills the sidebar; this needs the same /api/me data.)
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) {
+    return "Good morning";
+  }
+  if (hour < 17) {
+    return "Good afternoon";
+  }
+  return "Good evening";
+}
 
 async function loadUser() {
   const user = await apiRequest("GET", "/api/me");
   if (user.error) {
     return;
   }
+  
+  const firstName = user.name.trim().split(" ")[0];
+  document.getElementById("page-title").textContent = getGreeting() + ", " + firstName;
 
   // The link guests use to book with this user
   const bookingLink = "booking.html?host=" + encodeURIComponent(user.email);
