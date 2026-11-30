@@ -1,13 +1,60 @@
 // =========================================================
-// Dashboard page: the booking link card (and, after step 14, the
-// stat cards and today's list).
+// Dashboard page: the stat cards, today's appointments list and the
+// booking link card.
 // The signed-in check, apiRequest(), getInitials(), the sidebar
 // name and Sign out live in app.js, which loads first.
 // =========================================================
 
+// ---------- 1. Date and time helpers ----------
+// (Moved here from appointments.js.)
 
+function toDateString(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return date.getFullYear() + "-" + month + "-" + day;
+}
 
-// ---------- 1. Fill the booking link ----------
+function daysFromToday(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return toDateString(date);
+}
+
+function formatTime(timeText) {
+  const parts = timeText.split(":");
+  let hour = Number(parts[0]);
+  const minutes = parts[1];
+  const amPm = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12;
+  if (hour === 0) {
+    hour = 12;
+  }
+  return hour + ":" + minutes + " " + amPm;
+}
+
+// ---------- 2. Draw the stat cards and today's list ----------
+
+let appointments = [];
+
+function renderDashboard() {
+  const todayText = toDateString(new Date());
+  const weekEndText = daysFromToday(6); // "this week" = today + the next 6 days
+
+  // ... paste the REST of renderDashboard() from appointments.js here ...
+}
+
+// ---------- 3. Get the appointments from the server ----------
+
+async function loadAppointments() {
+  const result = await apiRequest("GET", "/api/appointments");
+  if (result.error) {
+    return;
+  }
+  appointments = result;
+  renderDashboard();
+}
+
+// ---------- 4. Fill the booking link ----------
 // (app.js fills the sidebar; this needs the same /api/me data.)
 
 async function loadUser() {
@@ -23,5 +70,6 @@ async function loadUser() {
   shareLink.textContent = window.location.origin + "/" + bookingLink;
 }
 
-// ---------- 2. Start ----------
+// ---------- 5. Start ----------
 loadUser();
+loadAppointments();
