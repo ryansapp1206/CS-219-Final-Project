@@ -364,10 +364,25 @@ a:hover {
 }
 
 .stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   background: white;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eff6ff;   /* light blue tile, match the prototype */
+  color: #2563eb;        /* icon color, match your app's blue */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .stat-label {
