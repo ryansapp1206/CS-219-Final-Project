@@ -40,7 +40,46 @@ function renderDashboard() {
   const todayText = toDateString(new Date());
   const weekEndText = daysFromToday(6); // "this week" = today + the next 6 days
 
-  // ... paste the REST of renderDashboard() from appointments.js here ...
+ 
+  const upcoming = appointments.filter(function (a) {
+    return a.status === "upcoming";
+  });
+  const todays = upcoming.filter(function (a) {
+    return a.date === todayText;
+  });
+  // Dates like "2026-12-03" can be compared as text: "2026-12-03" < "2026-12-10"
+  const thisWeek = upcoming.filter(function (a) {
+    return a.date >= todayText && a.date <= weekEndText;
+  });
+
+  document.getElementById("stat-today").textContent = todays.length;
+  document.getElementById("stat-week").textContent = thisWeek.length;
+  document.getElementById("stat-hours").textContent = thisWeek.length * 0.5; // each meeting = 30 min
+
+  // Today's list
+  const todayList = document.getElementById("today-list");
+  todayList.innerHTML = "";
+  if (todays.length === 0) {
+    todayList.innerHTML = '<p class="empty-state">No appointments today.</p>';
+    return;
+  }
+  todays.forEach(function (appointment) {
+    const row = document.createElement("div");
+    row.className = "appointment-row";
+    row.innerHTML = `
+      <div class="avatar"></div>
+      <div class="appointment-info">
+        <p class="appointment-name"></p>
+        <p class="appointment-meta"></p>
+      </div>
+      <span class="time-tag"></span>
+    `;
+    row.querySelector(".avatar").textContent = getInitials(appointment.guestName);
+    row.querySelector(".appointment-name").textContent = appointment.guestName;
+    row.querySelector(".appointment-meta").textContent = appointment.type + " · 30 min";
+    row.querySelector(".time-tag").textContent = formatTime(appointment.time);
+    todayList.appendChild(row);
+  });
 }
 
 // ---------- 3. Get the appointments from the server ----------
