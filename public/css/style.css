@@ -253,6 +253,11 @@ a:hover {
   margin-top: 38px;
 }
 
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
 /* Each menu item */
 .nav-link {
   display: flex;
@@ -295,17 +300,15 @@ a:hover {
 }
 
 .signout-button {
-  margin-left: auto;
-  border: none;
   background: none;
-  color: var(--muted);
-  font-size: 13px;
-  white-space: nowrap;  /* keep "Sign out" on one line */
+  border: none;
+  padding: 6px;
   cursor: pointer;
+  color: #6b7280;
 }
 
 .signout-button:hover {
-  color: var(--red);
+  color: #111827;
 }
 
 /* ---------- Main content area ---------- */
