@@ -382,12 +382,6 @@ a:hover {
   flex-shrink: 0;
 }
 
-.stat-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .stat-label {
   color: var(--muted);
   font-size: 14px;
