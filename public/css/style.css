@@ -102,7 +102,6 @@ a:hover {
   justify-content: center;
   flex-shrink: 0;
 }
-
 /* =========================================================
    Sign in / Create account pages
    ========================================================= */
@@ -781,4 +780,23 @@ a:hover {
   .booking-card {
     grid-template-columns: 1fr;
   }
+}
+
+/* Colored initials in today's list */
+.avatar-color-0 { background: #edf4ff; color: #2364e8; }
+.avatar-color-1 { background: #f0fdf4; color: #16a34a; }
+.avatar-color-2 { background: #fff7ed; color: #ea580c; }
+.avatar-color-3 { background: #faf5ff; color: #9333ea; }
+
+/* Time on top, duration underneath, aligned right */
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.time-duration {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
 }
