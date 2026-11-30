@@ -47,7 +47,6 @@ const recordsHeading = document.getElementById("records-heading");
 const filterButtons = document.querySelectorAll(".filter-button");
 const appointmentForm = document.getElementById("appointment-form");
 const toggleFormButton = document.getElementById("toggle-form-button");
-const topbarNewButton = document.getElementById("topbar-new-button");
 const appointmentError = document.getElementById("appointment-error");
 const appointmentNotice = document.getElementById("appointment-notice");
 
@@ -59,7 +58,6 @@ async function loadAppointments() {
   }
   appointments = data;
   renderAppointments();
-  renderDashboard();
 }
 
 // ---------- 5. Draw the Appointments list (same idea as Step 7) ----------
@@ -119,9 +117,6 @@ function renderAppointments() {
 }
 
 // ---------- 6. NEW: fill in the Dashboard page with real numbers ----------
-function renderDashboard() {
-  const todayText = toDateString(new Date());
-  const weekEndText = daysFromToday(6); // "this week" = today + the next 6 days
 
   const upcoming = appointments.filter(function (a) {
     return a.status === "upcoming";
@@ -208,10 +203,9 @@ toggleFormButton.addEventListener("click", function () {
   }
 });
 
-topbarNewButton.addEventListener("click", function () {
-  showPage("appointments");
-  openForm();
-});
+  if (window.location.hash === "#new") {
+    openForm();
+  }
 
 // ---------- 10. CHANGED: add a new appointment on the server ----------
 appointmentForm.addEventListener("submit", async function (event) {
