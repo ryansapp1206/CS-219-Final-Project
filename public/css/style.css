@@ -364,9 +364,6 @@ a:hover {
 }
 
 .stat-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   background: white;
   border: 1px solid var(--border);
   border-radius: 12px;
