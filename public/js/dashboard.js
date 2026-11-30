@@ -63,23 +63,28 @@ function renderDashboard() {
     todayList.innerHTML = '<p class="empty-state">No appointments today.</p>';
     return;
   }
-  todays.forEach(function (appointment) {
-    const row = document.createElement("div");
-    row.className = "appointment-row";
-    row.innerHTML = `
-      <div class="avatar"></div>
-      <div class="appointment-info">
-        <p class="appointment-name"></p>
-        <p class="appointment-meta"></p>
-      </div>
+  todays.forEach(function (appointment, index) {
+  const row = document.createElement("div");
+  row.className = "appointment-row";
+  row.innerHTML = `
+    <div class="avatar"></div>
+    <div class="appointment-info">
+      <p class="appointment-name"></p>
+      <p class="appointment-meta"></p>
+    </div>
+    <div class="time-block">
       <span class="time-tag"></span>
-    `;
-    row.querySelector(".avatar").textContent = getInitials(appointment.guestName);
-    row.querySelector(".appointment-name").textContent = appointment.guestName;
-    row.querySelector(".appointment-meta").textContent = appointment.type + " · 30 min";
-    row.querySelector(".time-tag").textContent = formatTime(appointment.time);
-    todayList.appendChild(row);
-  });
+      <span class="time-duration">30 min</span>
+    </div>
+  `;
+  const avatar = row.querySelector(".avatar");
+  avatar.textContent = getInitials(appointment.guestName);
+  avatar.classList.add("avatar-color-" + (index % 4));
+  row.querySelector(".appointment-name").textContent = appointment.guestName;
+  row.querySelector(".appointment-meta").textContent = appointment.type;
+  row.querySelector(".time-tag").textContent = formatTime(appointment.time);
+  todayList.appendChild(row);
+});
 }
 
 // ---------- 3. Get the appointments from the server ----------
@@ -122,6 +127,12 @@ async function loadUser() {
   shareLink.textContent = window.location.origin + "/" + bookingLink;
 }
 
+function showTodayDate() {
+  const options = { weekday: "long", month: "long", day: "numeric" };
+  document.getElementById("today-date").textContent =
+    new Date().toLocaleDateString("en-US", options);
+}
 // ---------- 5. Start ----------
+showTodayDate();
 loadUser();
 loadAppointments();
