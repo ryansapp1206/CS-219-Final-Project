@@ -7,6 +7,13 @@ times they are available, shares a public booking link, and guests pick an open
 time without needing an account. It is built for students, tutors and small
 teams who want scheduling without a complicated tool.
 
+## Live app
+
+https://cs-219-final-project.onrender.com
+
+
+(The first load can take up to a minute while the server wakes up.)
+
 ## Technologies used
 
 - HTML
