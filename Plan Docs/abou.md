@@ -213,19 +213,19 @@ Ryan's `booking-info` change is in (November 27), so build against the real rout
 
     **Done when:** booking a time in one browser tab and then the same time in another tab shows the message and the fresh times.
 
-- [ ] **R4: README install and run steps (with Ryan)**
+- [X] **R4: README install and run steps (with Ryan)**
 
     Clone, `npm install`, create `.env` next to `server.js` with `MONGODB_URI=` and `PORT=3000` (no real password in the README), `npm start`, open http://localhost:3000.
 
     **Done when:** someone could set up the app from these steps alone.
 
-- [ ] **R5: README live URL**
+- [X] **R5: README live URL**
 
     The live URL is https://cs-219-final-project.onrender.com (Ryan deployed it November 28). Until your B3 and B5 are pushed, the booking page there still shows the old six fixed times; every push to `main` redeploys it.
 
     **Done when:** the URL is in the README and opens the app.
 
-- [ ] **R6: README test account**
+- [X] **R6: README test account**
 
     Ryan's seed script creates it and he sends you the email and password.
 
