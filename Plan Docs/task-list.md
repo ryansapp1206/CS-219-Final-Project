@@ -97,13 +97,13 @@ Step 13's booking page already works end to end: three-column card, calendar, ti
 | # | Task | Starts from | Details | Size | Needs | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
 | B1 | Three-column layout | Already there | Nothing to do; it picks up L3's look | | | Abou (done) |
-| B2 | Host panel | Avatar, name, "30 Minute Meeting", emoji facts | Heading "Project discussion"; line icons instead of emojis | S | | Abou |
-| B3 | Calendar | Blocks Saturday and Sunday for everyone | Only days in `openDays` that are today or later are clickable | M | route | Abou |
-| B4 | Time zone line | Not there | "Time zone · Eastern Time (US & Canada)" under the calendar, from `timezone` | S | route | Abou |
-| B5 | Available times | Six fixed times minus `takenTimes`; form opens on click | Buttons from `freeTimes`; picking one shows "Next"; form opens on "Next" | M | route | Abou |
-| B6 | Details step | Form appears under the card | "Next" swaps the card for the form; "← Change date or time"; grey summary box; Notes as a textarea | M | B5 | Abou |
-| B7 | Confirmation screen | "You're booked" with date and time | Add the host name and the meeting link | S | route | Abou |
-| B8 | "Just booked" error | Bad host link already handled | On "that time was just booked", show it and reload that date's free times | S | B5 | Abou |
+| B2 | Host panel | Avatar, name, "30 Minute Meeting", emoji facts | Heading "Project discussion"; line icons instead of emojis | S | | Abou (done) |
+| B3 | Calendar | Blocks Saturday and Sunday for everyone | Only days in `openDays` that are today or later are clickable | M | route | Abou (done) |
+| B4 | Time zone line | Not there | "Time zone · Eastern Time (US & Canada)" under the calendar, from `timezone` | S | route | Abou (done) |
+| B5 | Available times | Six fixed times minus `takenTimes`; form opens on click | Buttons from `freeTimes`; picking one shows "Next"; form opens on "Next" | M | route | Abou (done) |
+| B6 | Details step | Form appears under the card | "Next" swaps the card for the form; "← Change date or time"; grey summary box; Notes as a textarea | M | B5 | Abou (done) |
+| B7 | Confirmation screen | "You're booked" with date and time | Add the host name and the meeting link | S | route | Abou (done) |
+| B8 | "Just booked" error | Bad host link already handled | On "that time was just booked", show it and reload that date's free times | S | B5 | Abou (done) |
 | B9 | Optional: back link and footer | Not there | "← Back to dashboard" for a signed-in host, and the "Simple scheduling for student projects" footer | S | | Abou |
 
 ## Testing
@@ -124,9 +124,9 @@ Step 13's booking page already works end to end: three-column card, calendar, ti
 | R1 | Title, team names, description | Item 1: "SimpleSchedule", our three names, 2–3 sentences on what the app does | S | | Abou (done) |
 | R2 | Screenshots of every required screen | Item 2: in a `screenshots` folder, shown in the README, once the UI is final | M | Most screens | Abou |
 | R3 | Technologies used | Item 3: HTML, CSS, JavaScript, Node.js, MongoDB (Atlas), Git and GitHub | S | | Abou (done) |
-| R4 | Install and run steps | Item 4: clone, `npm install`, create `.env`, `npm start`; write it with Ryan | S | | Abou |
-| R5 | Live URL | Item 5: the Render URL, https://cs-219-final-project.onrender.com | S | Ryan: deploy (done) | Abou |
-| R6 | Test account | Item 6: an email and password the instructor can sign in with | S | Ryan: seed script | Abou |
+| R4 | Install and run steps | Item 4: clone, `npm install`, create `.env`, `npm start`; write it with Ryan | S | | Abou (done) |
+| R5 | Live URL | Item 5: the Render URL, https://cs-219-final-project.onrender.com | S | Ryan: deploy (done) | Abou (done) |
+| R6 | Test account | Item 6: an email and password the instructor can sign in with | S | Ryan: seed script | Abou (done) |
 | R7 | Outside resources with links | Item 7: the teacher's snippets repo first, then docs pages, tutorials, AI tools; collect them from all three of us | S | | Abou (done) |
 
 ## Presentation and demo
