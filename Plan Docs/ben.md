@@ -67,9 +67,9 @@ These pages work without the server: open `public/index.html`, `public/register.
 
 ## Run the app (Ryan sent you the `.env` on November 25)
 
-- [ ] `git pull`, then save the `.env` file Ryan sent you in the same folder as `server.js`. Never commit it. (Finder and File Explorer hide files starting with a dot; VS Code shows it.)
-- [ ] Run `npm install`, then `npm start`. Open http://localhost:3000 and create an account named after you (`ben-test@example.com`).
-- [ ] Put the prototype and the running app side by side and write down every difference on Dashboard and Appointments. Check it against the D and E tasks below.
+- [x] `git pull`, then save the `.env` file Ryan sent you in the same folder as `server.js`. Never commit it. (Finder and File Explorer hide files starting with a dot; VS Code shows it.)
+- [x] Run `npm install`, then `npm start`. Open http://localhost:3000 and create an account named after you (`ben-test@example.com`).
+- [x] Put the prototype and the running app side by side and write down every difference on Dashboard and Appointments. Check it against the D and E tasks below.
 
     **Done when:** you can sign in and see the Dashboard.
 
@@ -77,7 +77,7 @@ These pages work without the server: open `public/index.html`, `public/register.
 
 `app.js` is already pushed (November 25), so you can start these as soon as A3, A1 and L3 are done; `git pull` first. `app.js` handles the signed-in check, `apiRequest()`, `getInitials()`, the sidebar name, email and initials, and Sign out. `dashboard.js` still has the tab switching, the Settings fields and the booking link (in `loadUser()`), so `dashboard.html` works exactly as before until you split it.
 
-- [ ] **L1: Split Dashboard and Appointments into their own files**
+- [x] **L1: Split Dashboard and Appointments into their own files**
 
     **`appointments.html` (new):**
 
@@ -112,7 +112,7 @@ These pages work without the server: open `public/index.html`, `public/register.
 
     **Done when:** `dashboard.html` shows the three cards, today's list and the booking link with real data; `appointments.html` lists, filters, adds and cancels; the Dashboard's "+ New appointment" opens Appointments with the form open; the sidebar links move between all four pages with the current one highlighted; and the browser console (F12) shows no red errors on either page. Push the same day and tell Abou.
 
-- [ ] **L4: Rebuild the sidebar's look**
+- [x] **L4: Rebuild the sidebar's look**
 
     Replace the emojis with line icons (one consistent set, saved as SVG in the HTML or in a `public/icons` folder), restyle the avatar, name and email at the bottom to match the prototype, and turn "Sign out" into the prototype's sign-out icon. Keep the ids and the `signout-button` class from L1 step 11. Copy the finished `<aside>` into all four app pages, changing only which link has `active` (tell Abou first).
 
@@ -120,13 +120,13 @@ These pages work without the server: open `public/index.html`, `public/register.
 
 ## Saturday, November 28: the Dashboard
 
-- [ ] **D1: Greeting**
+- [x] **D1: Greeting**
 
     Replace the top bar heading "Dashboard" with "Good morning, Alex": "morning" before 12:00, "afternoon" before 17:00, "evening" after, using the user's first name only. Get the name in `dashboard.js` from `apiRequest("GET", "/api/me")`, the same call the booking link uses. The line under it stays "Here is your schedule for today."
 
     **Done when:** it greets you by first name with the right time of day.
 
-- [ ] **D2: Stat cards**
+- [x] **D2: Stat cards**
 
     1. Add an icon tile to each card.
     2. Change the third label from "Hours booked this week" to "Hours booked".
@@ -134,7 +134,7 @@ These pages work without the server: open `public/index.html`, `public/register.
 
     **Done when:** the cards match the prototype and the numbers change when you add or cancel an appointment.
 
-- [ ] **D3: Today's appointments list**
+- [x] **D3: Today's appointments list**
 
     The rows (initials, name, meeting type, time) already work. Add today's date under the heading ("Tuesday, June 17"), a "View all" link on the right that goes to `appointments.html`, coloured initials, and "30 min" under the time on the right instead of after the meeting type.
 
@@ -142,25 +142,25 @@ These pages work without the server: open `public/index.html`, `public/register.
 
 ## Sunday, November 29: Appointments
 
-- [ ] **E1: Filter tabs**
+- [x] **E1: Filter tabs**
 
     In `appointments.html`, reorder the buttons to Upcoming, All, Cancelled (Step 13 has Upcoming, Cancelled, All) and style them as the prototype's grey segmented control.
 
     **Done when:** the order and look match the prototype and each tab still filters.
 
-- [ ] **E2: List header**
+- [x] **E2: List header**
 
     Step 13 shows "3 appointments". Change it to two lines: "Upcoming appointments" (or "All appointments", "Cancelled appointments", following the tab) and "2 appointments found" under it.
 
     **Done when:** both lines change with the tab.
 
-- [ ] **E3: Appointment rows**
+- [x] **E3: Appointment rows**
 
     The date badge, guest name and Cancel already exist. Lay each row out like the prototype: guest email under the name, time and meeting type in their own column, a status pill ("Upcoming" or "Cancelled") for every row, and Cancel as red text on upcoming rows.
 
     **Done when:** a row matches the prototype for both an upcoming and a cancelled appointment.
 
-- [ ] **E4: New appointment form**
+- [x] **E4: New appointment form**
 
     The form already works. Remove the "Check-in" option so Meeting type has only "Project discussion" and "Quick meeting", and restyle the form to match the prototype.
 
