@@ -5,15 +5,19 @@
 
 /* ---------- 1. Color variables (change them in one place) ---------- */
 :root {
-  --blue: #2364e8;
-  --blue-dark: #1b4fc0;
-  --blue-light: #edf4ff;
-  --page-bg: #f6f8fb;
-  --border: #e5e9f0;
-  --text: #1e293b;
-  --muted: #64748b;
-  --red: #dc2626;
-  --green: #16a34a;
+  color-scheme: dark;
+  --blue: #8b9bff;
+  --blue-dark: #aeb9ff;
+  --blue-light: #1f2a52;
+  --page-bg: #0b1020;
+  --border: #253256;
+  --text: #e8ecf7;
+  --muted: #a3aecb;
+  --red: #f87171;
+  --green: #4ade80;
+  --surface: #141c33;    /* cards */
+  --sidebar: #0e1529;    /* sidebar */
+  --on-accent: #0b1020;  /* text on blue buttons */
 }
 
 /* ---------- 2. Reset: remove browser default spacing ---------- */
@@ -24,10 +28,14 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, Arial, sans-serif;
   background: var(--page-bg);
   color: var(--text);
   line-height: 1.4;
+}
+
+h1, h2 {
+  font-family: "Space Grotesk", Inter, sans-serif;
 }
 
 a {
@@ -53,7 +61,7 @@ a:hover {
   width: 32px;
   height: 32px;
   background: var(--blue);
-  color: white;
+  color: var(--on-accent);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -64,7 +72,7 @@ a:hover {
 /* ---------- 4. Blue button ---------- */
 .primary-btn {
   background: var(--blue);
-  color: white;
+  color: var(--on-accent);
   border: none;
   border-radius: 8px;
   padding: 12px 18px;
@@ -124,12 +132,12 @@ a:hover {
 .auth-card {
   width: 100%;
   max-width: 380px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 32px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 /* Small blue text above the heading */
@@ -171,6 +179,8 @@ a:hover {
   border-radius: 8px;
   font-size: 15px;
   margin-bottom: 16px;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .auth-form input:focus {
@@ -203,9 +213,9 @@ a:hover {
    Error and success messages
    ========================================================= */
 .error-message {
-  background: #fef2f2;
+  background: #3a1620;
   color: var(--red);
-  border: 1px solid #fecaca;
+  border: 1px solid #7f1d2d;
   border-radius: 8px;
   padding: 10px;
   font-size: 14px;
@@ -213,9 +223,9 @@ a:hover {
 }
 
 .success-message {
-  background: #f0fdf4;
+  background: #0f2e22;
   color: var(--green);
-  border: 1px solid #bbf7d0;
+  border: 1px solid #1e5c42;
   border-radius: 8px;
   padding: 10px;
   font-size: 14px;
@@ -238,7 +248,7 @@ a:hover {
   left: 0;
   width: 240px;
   height: 100vh;
-  background: white;
+  background: var(--sidebar);
   border-right: 1px solid var(--border);
   padding: 28px 20px 20px;
   display: flex;
@@ -272,8 +282,7 @@ a:hover {
   cursor: pointer;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover, .nav-link.active {
   background: var(--blue-light);
   color: var(--blue);
 }
@@ -303,11 +312,11 @@ a:hover {
   border: none;
   padding: 6px;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--muted);
 }
 
 .signout-button:hover {
-  color: #111827;
+  color: var(--text);
 }
 
 /* ---------- Main content area ---------- */
@@ -335,7 +344,7 @@ a:hover {
 
 /* A white box used for every section */
 .panel {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
@@ -363,7 +372,7 @@ a:hover {
 }
 
 .stat-card {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
@@ -379,8 +388,8 @@ a:hover {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #eff6ff;   /* light blue tile, match the prototype */
-  color: #2563eb;        /* icon color, match your app's blue */
+  background: var(--blue-light);
+  color: var(--blue);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -457,13 +466,15 @@ a:hover {
   margin: 14px 0 6px;
 }
 
-.simple-form input,
-.simple-form select {
+.simple-form input, .simple-form select, .simple-form textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  font-family: inherit;
   font-size: 15px;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .simple-form .primary-btn {
@@ -488,6 +499,8 @@ a:hover {
   padding: 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .info-box {
@@ -552,7 +565,7 @@ a:hover {
 .filter-tabs {
   display: flex;
   gap: 6px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 4px;
@@ -656,7 +669,7 @@ a:hover {
   display: grid;
   grid-template-columns: 220px 1fr 200px;
   gap: 30px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 30px;
@@ -695,15 +708,14 @@ a:hover {
   width: 36px;
   height: 36px;
   border: 1px solid var(--border);
-  background: white;
+  background: var(--surface);
   border-radius: 8px;
   font-size: 18px;
   cursor: pointer;
 }
 
 /* 7 columns = 7 days of the week */
-.weekday-row,
-.days-grid {
+.weekday-row, .days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
@@ -727,7 +739,7 @@ a:hover {
 }
 
 .day:disabled {
-  color: #cbd5e1;     /* light grey = can't book */
+  color: #4a5578;     /* dim = can't book */
 }
 
 .day.available {
@@ -739,7 +751,7 @@ a:hover {
 
 .day.selected {
   background: var(--blue);
-  color: white;
+  color: var(--on-accent);
 }
 
 /* Time buttons on the right */
@@ -753,7 +765,7 @@ a:hover {
 .time-button {
   border: 1px solid var(--blue);
   color: var(--blue);
-  background: white;
+  background: var(--surface);
   padding: 10px;
   border-radius: 8px;
   font-size: 15px;
@@ -763,7 +775,7 @@ a:hover {
 
 .time-button.selected {
   background: var(--blue);
-  color: white;
+  color: var(--on-accent);
 }
 
 .chosen-date {
@@ -783,10 +795,21 @@ a:hover {
 }
 
 /* Colored initials in today's list */
-.avatar-color-0 { background: #edf4ff; color: #2364e8; }
-.avatar-color-1 { background: #f0fdf4; color: #16a34a; }
-.avatar-color-2 { background: #fff7ed; color: #ea580c; }
-.avatar-color-3 { background: #faf5ff; color: #9333ea; }
+.avatar-color-0 { 
+  background: #1f2a52; color: #c9d1ff; 
+}
+
+.avatar-color-1 { 
+  background: #173a35; color: #8fe8cc; 
+}
+
+.avatar-color-2 { 
+  background: #3a2c18; color: #ffcf8a; 
+}
+
+.avatar-color-3 { 
+  background: #2d2350; color: #d3b8ff; 
+}
 
 /* Time on top, duration underneath, aligned right */
 .time-block {
